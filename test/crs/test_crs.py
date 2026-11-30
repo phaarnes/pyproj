@@ -609,6 +609,14 @@ def test_sub_crs__none():
     assert CRS.from_epsg(4326).sub_crs_list == []
 
 
+def test_prime_meridian__none():
+    # https://github.com/pyproj4/pyproj/issues/1683
+    crs = CRS.from_epsg(5703)
+    assert crs.prime_meridian is None
+    # the second access reads the cached value
+    assert crs.prime_meridian is None
+
+
 def test_coordinate_system():
     crs = CRS.from_epsg(26915)
     assert repr(crs.coordinate_system).startswith("CS[Cartesian")
